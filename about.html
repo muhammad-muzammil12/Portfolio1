@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About DevAgency - Our Story</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+</head>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Initialize AOS
+    AOS.init({
+        duration: 800, // animations will take 800ms
+        once: true,    // whether animation should happen only once - while scrolling down
+        mirror: false, // whether elements should animate out while scrolling past them
+    });
+
+    // Navbar Shrink on Scroll & Active Link
+    const mainNav = document.getElementById('mainNav');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    let path = window.location.pathname.split('/').pop();
+    if (path === '') {
+        path = 'index.html'; // Default to index.html for root
+    }
+
+    function navbarScroll() {
+        if (window.scrollY > 50) {
+            mainNav.classList.add('scrolled');
+        } else {
+            mainNav.classList.remove('scrolled');
+        }
+
+        // Add 'active' class to current page link
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === path) {
+                link.classList.add('active');
+            }
+        });
+
+        // Special handling for home page (index.html) to keep 'Home' active when at top
+        if (path === 'index.html' && window.scrollY <= 50) {
+            document.querySelector('.navbar-nav .nav-item:first-child .nav-link').classList.add('active');
+        }
+    }
+
+    // Run on scroll and initial load
+    window.addEventListener('scroll', navbarScroll);
+    navbarScroll(); // Call on load to set initial state
+
+    // Smooth Scroll for Anchor Links (if any, though not explicitly used with #links in this structure)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Scroll-to-top button functionality
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) { // Show button after scrolling down 300px
+            scrollToTopBtn.style.display = 'block';
+        } else {
+            scrollToTopBtn.style.display = 'none';
+        }
+    });
+
+    scrollToTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <span class="gradient-text fs-4 fw-bold">DevAgency</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mt-5 pt-5"></div>
+
+  <!-- Who We Are Section -->
+  <section class="who-we-are py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5" data-aos="fade-down">Who We Are</h2>
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4" data-aos="fade-right">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+            class="img-fluid rounded shadow" alt="Modern team collaborating" />
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+          <h3>Innovating the Digital Landscape</h3>
+          <p class="lead">
+            DevAgency is a passionate team of web developers, designers, and digital strategists committed to crafting
+            exceptional online experiences.
+          </p>
+          <p>
+            Since our inception, we've focused on delivering tailor-made solutions that blend cutting-edge technology
+            with creative design. We believe in transparent communication, agile development, and exceeding client
+            expectations.
+          </p>
+          <p>Our goal is to empower businesses of all sizes to thrive in the ever-evolving digital world.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Mission Section -->
+  <section class="our-mission py-5">
+    <div class="container">
+      <h2 class="text-center mb-5" data-aos="fade-down">Our Mission</h2>
+      <div class="row text-center g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="p-4 border rounded shadow-sm h-100">
+            <i class="bi bi-lightbulb display-4 text-primary mb-3"></i>
+            <h5 class="fw-bold">Innovate</h5>
+            <p>To continuously explore new technologies and creative approaches.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="p-4 border rounded shadow-sm h-100">
+            <i class="bi bi-people display-4 text-primary mb-3"></i>
+            <h5 class="fw-bold">Collaborate</h5>
+            <p>To work closely with our clients, understanding their unique goals.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="p-4 border rounded shadow-sm h-100">
+            <i class="bi bi-gem display-4 text-primary mb-3"></i>
+            <h5 class="fw-bold">Deliver Quality</h5>
+            <p>To provide high-quality, scalable, and impactful digital solutions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet Our Team Section -->
+  <section class="our-team py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5" data-aos="fade-down">Meet Our Team</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card team-card text-center h-100 shadow-sm">
+            
+            <div class="card-body">
+              <h5 class="card-title fw-bold">John Doe</h5>
+              <p class="card-text text-muted">CEO & Lead Developer</p>
+              <div class="social-icons mt-3">
+                <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="text-primary me-2"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="text-primary"><i class="bi bi-github"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+          <div class="card team-card text-center h-100 shadow-sm">
+           
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Jane Smith</h5>
+              <p class="card-text text-muted">Lead UI/UX Designer</p>
+              <div class="social-icons mt-3">
+                <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="text-primary me-2"><i class="bi bi-dribbble"></i></a>
+                <a href="#" class="text-primary"><i class="bi bi-behance"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+          <div class="card team-card text-center h-100 shadow-sm">
+             
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Mark Johnson</h5>
+              <p class="card-text text-muted">Project Manager</p>
+              <div class="social-icons mt-3">
+                <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="text-primary me-2"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="text-primary"><i class="bi bi-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer py-5 text-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="gradient-text mb-3">DevAgency</h5>
+          <p>Modern solutions for the digital age. We build, we innovate, we grow.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+            <li><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+            <li><a href="services.html" class="text-white-50 text-decoration-none">Our Services</a></li>
+            <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Connect With Us</h5>
+          <div class="social-icons">
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center pt-4 border-top border-secondary mt-4">
+        <p class="mb-0">&copy; 2024 DevAgency. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-to-top" class="btn btn-primary rounded-circle shadow">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

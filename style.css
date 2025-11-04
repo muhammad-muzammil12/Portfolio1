@@ -1,0 +1,321 @@
+/* Custom Styles for DevAgency */
+
+/* Google Font: Poppins */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: #111;
+}
+
+/* Color Palette Variables */
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6610f2;
+    --dark-bg: #111;
+    --light-bg: #f8f9fa;
+    --text-dark: #333;
+    --text-light: #f8f9fa;
+}
+
+/* Gradient Text for Logo */
+.gradient-text {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+   -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent; /* Added for full browser support */
+    font-weight: 700;
+}
+
+/* Navbar */
+.navbar {
+    transition: background-color 0.3s ease-in-out, padding 0.3s ease-in-out;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    background-color: transparent;
+}
+
+.navbar .navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* Logo image */
+.navbar .navbar-brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border: 2px solid #fff;
+    transition: border-color 0.3s ease-in-out;
+}
+
+.navbar .nav-link {
+    color: #fff;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.3s ease-in-out;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--primary-color);
+}
+
+/* Navbar on Scroll */
+.navbar.scrolled {
+    background-color: var(--dark-bg);
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar.scrolled .nav-link {
+    color: #fff;
+}
+
+.navbar.scrolled .nav-link:hover,
+.navbar.scrolled .nav-link.active {
+    color: var(--primary-color);
+}
+
+.navbar.scrolled .navbar-brand img {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                url('https://via.placeholder.com/1500x800/111/f8f9fa?text=Modern+Digital+Background') no-repeat center center;
+    background-size: cover;
+    min-height: 100vh;
+    padding: 150px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    color: #fff;
+}
+
+.hero-section p.lead {
+    font-size: 1.35rem;
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Buttons */
+.custom-btn {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.custom-btn:hover {
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.custom-btn-outline {
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.custom-btn-outline:hover {
+    background-color: #fff;
+    color: var(--primary-color);
+    border-color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Section Styling */
+section {
+    padding: 80px 0;
+}
+
+section.bg-light {
+    background-color: var(--light-bg) !important;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 5px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card-title {
+    color: var(--dark-bg);
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    padding: 100px 0;
+}
+
+.cta-section h2 {
+    color: #fff;
+}
+
+.cta-section h2::after {
+    background: #fff;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--dark-bg);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer h5 {
+    color: #fff;
+    font-weight: 600;
+}
+
+.footer .list-unstyled a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+.footer .list-unstyled a:hover {
+    color: var(--primary-color);
+}
+
+.footer .social-icons a {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.3s ease;
+}
+
+.footer .social-icons a:hover {
+    color: var(--primary-color);
+}
+
+/* Scroll to Top */
+#scroll-to-top {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    padding: 15px 18px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#scroll-to-top:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: var(--dark-bg);
+        margin-top: 10px;
+        border-radius: 8px;
+        padding: 10px 20px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-section p.lead {
+        font-size: 1.1rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        min-height: 70vh;
+        padding: 100px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .hero-section p.lead {
+        font-size: 1rem;
+    }
+
+    .custom-btn, .custom-btn-outline {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .footer .col-md-4 {
+        text-align: center;
+    }
+
+    .footer .social-icons {
+        display: flex;
+        justify-content: center;
+    }
+}

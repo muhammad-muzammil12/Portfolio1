@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevAgency - Modern Digital Solutions</title>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+    // Initialize AOS
+    AOS.init({
+        duration: 800, // animations will take 800ms
+        once: true,    // whether animation should happen only once - while scrolling down
+        mirror: false, // whether elements should animate out while scrolling past them
+    });
+
+    // Navbar Shrink on Scroll & Active Link
+    const mainNav = document.getElementById('mainNav');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    let path = window.location.pathname.split('/').pop();
+    if (path === '') {
+        path = 'index.html'; // Default to index.html for root
+    }
+
+    function navbarScroll() {
+        if (window.scrollY > 50) {
+            mainNav.classList.add('scrolled');
+        } else {
+            mainNav.classList.remove('scrolled');
+        }
+
+        // Add 'active' class to current page link
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === path) {
+                link.classList.add('active');
+            }
+        });
+
+        // Special handling for home page (index.html) to keep 'Home' active when at top
+        if (path === 'index.html' && window.scrollY <= 50) {
+            document.querySelector('.navbar-nav .nav-item:first-child .nav-link').classList.add('active');
+        }
+    }
+
+    // Run on scroll and initial load
+    window.addEventListener('scroll', navbarScroll);
+    navbarScroll(); // Call on load to set initial state
+
+    // Smooth Scroll for Anchor Links (if any, though not explicitly used with #links in this structure)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Scroll-to-top button functionality
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) { // Show button after scrolling down 300px
+            scrollToTopBtn.style.display = 'block';
+        } else {
+            scrollToTopBtn.style.display = 'none';
+        }
+    });
+
+    scrollToTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+});
+  </script>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Fonts & Animations -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ✅ Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top bg-dark navbar-dark shadow-sm" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <span class="gradient-text fw-bold fs-3">DevAgency</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ✅ Hero Section -->
+  <header class="hero-section d-flex align-items-center justify-content-center text-center text-white">
+    <div class="container" data-aos="fade-up" data-aos-duration="1000">
+      <h1 class="display-3 fw-bold mb-4">We Build Modern & Responsive Websites</h1>
+      <p class="lead mb-5">Turning your vision into stunning digital experiences that captivate and convert.</p>
+      <a href="services.html" class="btn btn-primary btn-lg me-3 custom-btn">Our Services</a>
+      <a href="contact.html" class="btn btn-outline-light btn-lg custom-btn-outline">Get a Quote</a>
+    </div>
+  </header>
+
+  <!-- ✅ Services Preview -->
+  <section class="services-preview py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5" data-aos="fade-down">What We Do</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 shadow-sm text-center p-4">
+            <div class="card-body">
+              <i class="bi bi-display display-4 text-primary mb-3"></i>
+              <h5 class="card-title fw-bold">Web Design</h5>
+              <p class="card-text">Stunning, user-friendly designs that stand out.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 shadow-sm text-center p-4">
+            <div class="card-body">
+              <i class="bi bi-palette display-4 text-primary mb-3"></i>
+              <h5 class="card-title fw-bold">UI/UX Development</h5>
+              <p class="card-text">Intuitive interfaces for seamless user journeys.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="card h-100 shadow-sm text-center p-4">
+            <div class="card-body">
+              <i class="bi bi-graph-up display-4 text-primary mb-3"></i>
+              <h5 class="card-title fw-bold">SEO Optimization</h5>
+              <p class="card-text">Boost your visibility and rank higher in searches.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="card h-100 shadow-sm text-center p-4">
+            <div class="card-body">
+              <i class="bi bi-chat-dots display-4 text-primary mb-3"></i>
+              <h5 class="card-title fw-bold">Content Strategy</h5>
+              <p class="card-text">Engaging content that speaks to your audience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Call to Action -->
+  <section class="cta-section py-5 text-white text-center">
+    <div class="container" data-aos="zoom-in" data-aos-duration="800">
+      <h2 class="display-5 fw-bold mb-4">Ready to Build Something Amazing?</h2>
+      <p class="lead mb-5">Let's collaborate and bring your digital ideas to life with precision and creativity.</p>
+      <a href="contact.html" class="btn btn-light btn-lg custom-btn-outline">Start Your Project</a>
+    </div>
+  </section>
+
+  <!-- ✅ Footer -->
+  <footer class="footer py-5 text-white bg-dark mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4" data-aos="fade-right">
+          <h5 class="gradient-text mb-3">DevAgency</h5>
+          <p>Modern solutions for the digital age. We build, we innovate, we grow.</p>
+        </div>
+        <div class="col-md-4 mb-4" data-aos="fade-up">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+            <li><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+            <li><a href="services.html" class="text-white-50 text-decoration-none">Our Services</a></li>
+            <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4" data-aos="fade-left">
+          <h5>Connect With Us</h5>
+          <div class="social-icons">
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center pt-4 border-top border-secondary mt-4">
+        <p class="mb-0">&copy; 2025 DevAgency. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <a href="#" id="scroll-to-top" class="btn btn-primary rounded-circle shadow">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
